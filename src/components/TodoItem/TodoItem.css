@@ -1,0 +1,83 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+  gap: var(--spacing-sm);
+  transition: background-color 0.2s;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background-color: var(--color-bg-light);
+}
+
+.todo-item--completed {
+  background-color: var(--color-bg-light);
+}
+
+.todo-item--completed .todo-item__text {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.todo-item__checkbox {
+  margin-right: var(--spacing-sm);
+  cursor: pointer;
+}
+
+.todo-item__text { 
+  flex: 1;
+  font-size: 16px;
+  cursor: pointer;
+  padding: var(--spacing-xs) 0;
+}
+
+.todo-item__edit-input {
+  flex: 1;
+  padding: var(--spacing-xs);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  font-size: 16px;
+}
+
+.todo-item__actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.todo-item:hover .todo-item__actions {
+  opacity: 1;
+}
+
+.todo-item__button {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.todo-item__button--edit {
+  background: var(--color-warning);
+  color: black;
+}
+
+.todo-item__button--delete {
+  background: var(--color-danger);
+  color: white;
+}
+
+.todo-item__button--edit:hover {
+  background: #e0a800;
+}
+
+.todo-item__button--delete:hover {
+  background: #c82333;
+}

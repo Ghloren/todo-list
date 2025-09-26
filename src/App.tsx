@@ -1,35 +1,47 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useTodos } from './hooks/useTodos';
+import { TodoForm } from './components/TodoForm/TodoForm';
+import { TodoList } from './components/TodoList/TodoList';
+import { Filter } from './components/Filter/Filter';
+import './styles/variables.css';
+import './styles/base.css';
+import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const {
+    todos,
+    filter,
+    setFilter,
+    addTodo,
+    toggleTodo,
+    deleteTodo,
+    editTodo,
+    activeTodosCount,
+    totalTodosCount
+  } = useTodos();
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app">
+      <h1 className="app__title">Список задач</h1>
+      
+      <TodoForm onAdd={addTodo} />
+      
+      <div className="app__stats">
+        <span className='app__text'>Осталось задач: {activeTodosCount}</span>
+        {totalTodosCount > 0 && (
+          <span>Всего задач: {totalTodosCount}</span>
+        )}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+      
+      <Filter currentFilter={filter} onFilterChange={setFilter} />
+      
+      <TodoList
+        todos={todos}
+        onToggle={toggleTodo}
+        onDelete={deleteTodo}
+        onEdit={editTodo}
+      />
+    </div>
+  );
 }
 
-export default App
+export default App;

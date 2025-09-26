@@ -3,14 +3,10 @@ import type { Todo, FilterType } from '../types/todo';
 import { saveTodos, loadTodos } from '../utils/storage';
 
 export const useTodos = () => {
-  const [todos, setTodos] = useState<Todo[]>([]);
+  const [todos, setTodos] = useState<Todo[]>(() => {
+    return loadTodos();
+  });
   const [filter, setFilter] = useState<FilterType>('all');
-
-  // Загрузка задач из localStorage при монтировании
-  useEffect(() => {
-    const loadedTodos = loadTodos();
-    setTodos(loadedTodos);
-  }, []);
 
   // Сохранение задач в localStorage при изменении
   useEffect(() => {
@@ -19,12 +15,13 @@ export const useTodos = () => {
 
   const addTodo = (text: string) => {
     if (!text.trim()) return;
-    
+
     const newTodo: Todo = {
       id: Date.now().toString(),
       text: text.trim(),
       completed: false
     };
+
     setTodos(prev => [newTodo, ...prev]);
   };
 
